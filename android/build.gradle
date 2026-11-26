@@ -24,12 +24,12 @@ rootProject.allprojects {
 
 apply plugin: 'com.android.library'
 
-// With AGP 9+ Flutter provides Built-in Kotlin, so applying the Kotlin
-// Gradle Plugin there would fail the build. Apply it only on older AGP.
-def agpMajor = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0] as int
-if (agpMajor < 9) {
-    apply plugin: 'kotlin-android'
-}
+// NOTE: Do NOT declare the Kotlin Gradle Plugin here. Flutter's tooling
+// detects a KGP declaration textually and then skips its own automatic KGP
+// application, which leaves the kotlin {} block below without its extension
+// on AGP 9 when android.builtInKotlin=false. Leaving KGP out lets Flutter
+// apply it when needed, while AGP 9's built-in Kotlin covers the enabled case.
+// (Same pattern as media_store_plus.)
 
 android {
     // Conditional for compatibility with AGP <4.2.
